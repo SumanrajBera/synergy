@@ -1,7 +1,8 @@
 import mongoose from 'mongoose'
 import bcrypt from 'bcrypt'
+import type { CreateEmployeeType } from '../types/auth.types.js'
 
-const employeeSchema = new mongoose.Schema({
+const employeeSchema = new mongoose.Schema<CreateEmployeeType>({
     firstname: {
         type: String,
         required: true
@@ -10,6 +11,11 @@ const employeeSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    email: {
+        type: String,
+        required: true,
+        unique: true
+    },
     role: {
         type: String,
         enum: ["ADMIN", "PROJECT_MANAGER", "EMPLOYEE"],
@@ -17,14 +23,15 @@ const employeeSchema = new mongoose.Schema({
     },
     password: {
         type: String,
-        required: true
+        required: true,
+        select: false
     },
     status: {
         type: String,
         enum: ["ACTIVE", "BLOCKED"],
         default: "ACTIVE"
     }
-})
+}, { timestamps: true })
 
 employeeSchema.pre("save", async function () {
     if (!this.isModified("password")) return
