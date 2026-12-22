@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { employeeModel } from "../models/employee.js";
+import { employeeModel } from "../models/employee.model.js";
 import { AdminSchema } from "../types/auth.types.js";
 import 'dotenv/config';
 

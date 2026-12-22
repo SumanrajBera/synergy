@@ -1,8 +1,8 @@
 import mongoose from 'mongoose'
 import bcrypt from 'bcrypt'
-import type { CreateEmployeeType } from '../types/auth.types.js'
+import type { EmployeeType } from '../types/auth.types.js'
 
-const employeeSchema = new mongoose.Schema<CreateEmployeeType>({
+const employeeSchema = new mongoose.Schema<EmployeeType>({
     firstname: {
         type: String,
         required: true
@@ -30,6 +30,11 @@ const employeeSchema = new mongoose.Schema<CreateEmployeeType>({
         type: String,
         enum: ["ACTIVE", "BLOCKED"],
         default: "ACTIVE"
+    },
+    isApproved: {
+        type: Boolean,
+        required: true,
+        default: false
     }
 }, { timestamps: true })
 

@@ -9,6 +9,7 @@ export const EmployeeSchema = zod.object({
     password: zod.string().min(8),
     role: zod.enum(["ADMIN", "PROJECT_MANAGER", "EMPLOYEE"]).default("EMPLOYEE"),
     status: zod.enum(["ACTIVE", "BLOCKED"]).default("ACTIVE"),
+    isApproved: zod.boolean().default(false),
     createdAt: zod.date(),
     updatedAt: zod.date()
 })
@@ -20,7 +21,25 @@ export type EmployeeType = zod.infer<typeof EmployeeSchema>
 export const CreateEmployeeSchema = EmployeeSchema.omit({
     _id: true,
     createdAt: true,
-    updatedAt: true
-})
+    updatedAt: true,
+    role: true
+}).extend({
+    role: zod.literal("EMPLOYEE").default("EMPLOYEE"),
+    isApproved: zod.literal(false).default(false)
+});
+
+// ADMIN creation 
+export const AdminSchema = EmployeeSchema.omit({
+    _id: true,
+    createdAt: true,
+    updatedAt: true,
+    role: true,
+    isApproved: true
+}).extend({
+    role: zod.literal("ADMIN").default("ADMIN"),
+    isApproved: zod.literal(true).default(true)
+});
+
 
 export type CreateEmployeeType = zod.infer<typeof CreateEmployeeSchema>
+export type AdminType = zod.infer<typeof AdminSchema>
