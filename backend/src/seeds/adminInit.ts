@@ -1,12 +1,12 @@
 import mongoose from "mongoose";
 import { employeeModel } from "../models/employee.model.js";
-import { AdminSchema } from "../types/auth.types.js";
+import { AdminSchema } from "../types/employee.types.js";
 import 'dotenv/config';
 
 async function createAdmin() {
     try {
         const mongoUri = process.env.MONGO_URI;
-        
+
         if (!mongoUri) {
             throw new Error("MONGO_URI is not configured");
         }
@@ -25,7 +25,7 @@ async function createAdmin() {
         }
 
         const existingAdmin = await employeeModel.findOne({
-            email: adminEmail
+            personalEmail: adminEmail
         });
 
         if (existingAdmin) {
@@ -36,7 +36,7 @@ async function createAdmin() {
         const adminData = AdminSchema.parse({
             firstname: "Admin",
             lastname: "User",
-            email: process.env.ADMIN_EMAIL,
+            personalEmail: process.env.ADMIN_EMAIL,
             password: process.env.ADMIN_PASSWORD
         });
 
