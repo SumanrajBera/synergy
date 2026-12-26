@@ -1,12 +1,12 @@
 import { Router } from "express";
-import { loginController, logoutController, profileController, refreshController, registerController } from "../controllers/auth.controller.js";
+import { loginController, logoutController, getMeController, refreshController } from "../controllers/auth.controller.js";
+import { verifyUser } from "../middlewares/auth.middlewares.js";
 
 const router = Router()
 
-router.post("/register", registerController)
 router.post("/login", loginController)
 router.post("/logout", logoutController)
 router.post("/refresh", refreshController)
-router.get("/profile", profileController)
+router.get("/me", verifyUser, getMeController)
 
 export default router
