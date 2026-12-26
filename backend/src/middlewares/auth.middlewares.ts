@@ -26,6 +26,21 @@ export const verifyUser = (req: Request, res: Response, next: NextFunction) => {
 
         next()
     } catch (err) {
+        if (err instanceof jwt.TokenExpiredError ||
+            err instanceof jwt.JsonWebTokenError) {
+            return next(new AppError(401, "Invalid or expired access token."))
+        }
+
+        next(err)
+    }
+}
+
+export const isAdmin = (req: Request, res: Response, next: NextFunction) => {
+    try {
+        if (req.user?.role !== "ADMIN") throw new AppError(403, "Access denied. Admin privileges are required.")
+
+        next()
+    } catch (err) {
         next(err)
     }
 }
