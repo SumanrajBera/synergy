@@ -9,7 +9,21 @@ export const loginController = async (req: Request, res: Response, next: NextFun
 
         if (!parsed.success) throw new AppError(400, "Please! Enter valid details.")
 
-        await loginService(parsed.data)
+        const { accessToken, refreshToken } = await loginService(parsed.data)
+
+        res.cookie('accessToken', accessToken, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            maxAge: 15 * 60 * 1000
+        });
+
+        res.cookie('refreshToken', refreshToken, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            maxAge: 24 * 60 * 60 * 1000,
+        });
 
         return res.status(200).json({
             message: "Login Successful"
