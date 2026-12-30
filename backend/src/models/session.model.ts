@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import type { SessionType } from "../types/session.types.js";
+import bcrypt from "bcrypt"
 
 const sessionSchema = new mongoose.Schema<SessionType>({
     employeeId: {
@@ -16,6 +17,12 @@ const sessionSchema = new mongoose.Schema<SessionType>({
         type: Date,
         required: true
     }
+})
+
+sessionSchema.pre("save", async function () {
+    if (!this.isModified("refreshToken")) return
+
+    this.refreshToken = await bcrypt.hash(this.refreshToken, 10)
 })
 
 sessionSchema.index({ expirationDate: 1 }, { expireAfterSeconds: 0 })
