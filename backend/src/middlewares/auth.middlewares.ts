@@ -3,9 +3,9 @@ import AppError from "../utils/error.utils.js";
 import jwt from 'jsonwebtoken'
 import { configEnv } from "../config/configurations.js";
 import { AccessTokenSchema } from "../validations/auth.validations.js";
-import { Types } from "mongoose";
+import { employeeModel } from "../models/employee.model.js";
 
-export const verifyUser = (req: Request, res: Response, next: NextFunction) => {
+export const verifyUser = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const token = req.cookies.accessToken
 
@@ -19,9 +19,16 @@ export const verifyUser = (req: Request, res: Response, next: NextFunction) => {
             throw new AppError(401, "Invalid access token.")
         }
 
+        const user = await employeeModel.findById(payload.data.id)
+            .select("_id role status")
+
+        if (!user || user.status !== "ACTIVE") {
+            throw new AppError(401, "Your account is inactive or unavailable.")
+        }
+
         req.user = {
-            _id: new Types.ObjectId(payload.data._id),
-            role: payload.data.role
+            _id: user._id,
+            role: user.role
         }
 
         next()

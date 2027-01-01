@@ -12,8 +12,8 @@ export const accessTokenGenerator = (id: Types.ObjectId, role: "ADMIN" | "EMPLOY
     return token
 }
 
-export const refreshTokenGenerator = (id: Types.ObjectId, role: "ADMIN" | "EMPLOYEE" | "PROJECT_MANAGER") => {
-    const token = jwt.sign({ id, role }, configEnv.REFRESH_TOKEN_SECRET, { expiresIn: "1d" })
+export const refreshTokenGenerator = (id: Types.ObjectId, ) => {
+    const token = jwt.sign({ id }, configEnv.REFRESH_TOKEN_SECRET, { expiresIn: "1d" })
 
     return token
 }

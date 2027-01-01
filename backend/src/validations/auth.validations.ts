@@ -2,11 +2,15 @@ import { Types } from 'mongoose'
 import * as zod from 'zod'
 
 export const AccessTokenSchema = zod.object({
-    _id: zod.string().refine(
+    id: zod.string().refine(
         (value) => Types.ObjectId.isValid(value),
         'Invalid employee ID'
     ),
     role: zod.enum(['ADMIN', 'PROJECT_MANAGER', 'EMPLOYEE'])
+})
+
+export const RefreshTokenSchema = AccessTokenSchema.omit({
+    role: true
 })
 
 export const LoginSchema = zod.object({

@@ -5,7 +5,7 @@ import { verifyUser } from "../middlewares/auth.middlewares.js";
 const router = Router()
 
 router.post("/login", loginController)
-router.post("/logout", logoutController)
+router.post("/logout", verifyUser, logoutController)
 router.post("/refresh", refreshController)
 router.get("/me", verifyUser, getMeController)
 
