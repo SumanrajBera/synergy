@@ -23,10 +23,8 @@ export const CreateEmployeeSchema = EmployeeSchema.omit({
     createdAt: true,
     updatedAt: true,
     companyEmail: true,
-    role: true
-}).extend({
-    role: zod.literal("EMPLOYEE").default("EMPLOYEE")
-});
+    status: true
+})
 
 // ADMIN creation for initial seed
 export const AdminSchema = EmployeeSchema.omit({
@@ -41,4 +39,7 @@ export const AdminSchema = EmployeeSchema.omit({
 
 
 export type CreateEmployeeType = zod.infer<typeof CreateEmployeeSchema>
-// export type AdminType = zod.infer<typeof AdminSchema>
+
+export const AssignRoleSchema = EmployeeSchema.pick({
+    role: true
+})
